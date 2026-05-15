@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مسبّحي</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tajawal',sans-serif;background:#0d1117;color:#f0e8d5;direction:rtl;min-height:100vh}
+.app{max-width:460px;margin:0 auto;padding:14px 13px 50px}
+
+/* header */
+.hdr{text-align:center;padding:22px 0 16px;border-bottom:1px solid rgba(200,169,110,.15);margin-bottom:18px}
+.hdr-icon{font-size:38px;display:block;margin-bottom:5px}
+.hdr h1{font-family:'Amiri',serif;font-size:26px;color:#c8a96e}
+.hdr p{font-size:12px;color:#8a9bb5;margin-top:3px}
+
+/* tabs */
+.tabs{display:flex;background:#161c27;border-radius:14px;padding:3px;margin-bottom:18px;gap:3px}
+.tab{flex:1;padding:9px 4px;border:none;border-radius:11px;background:transparent;color:#8a9bb5;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .25s}
+.tab.on{background:#c8a96e;color:#0d1117;font-weight:700}
+
+/* sections */
+.sec{display:none}.sec.on{display:block}
+
+/* card */
+.card{background:#161c27;border:1px solid rgba(200,169,110,.12);border-radius:18px;padding:18px 16px;margin-bottom:12px}
+
+/* inputs */
+.lbl{font-size:12px;color:#8a9bb5;margin-bottom:6px;display:block}
+.inp{width:100%;background:#1e2736;border:1px solid rgba(200,169,110,.2);border-radius:10px;padding:11px 13px;color:#f0e8d5;font-family:'Amiri',serif;font-size:16px;outline:none;text-align:right;display:block;margin-bottom:12px}
+.inp:focus{border-color:#c8a96e}
+
+/* buttons */
+.btn-gold{width:100%;padding:13px;background:linear-gradient(135deg,#c8a96e,#8b6914);border:none;border-radius:12px;color:#0d1117;font-family:'Tajawal',sans-serif;font-size:16px;font-weight:700;cursor:pointer;margin-top:4px}
+.btn-start{flex:2;padding:14px;border:none;border-radius:13px;font-family:'Tajawal',sans-serif;font-size:16px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#c8a96e,#8b6914);color:#0d1117;transition:all .3s}
+.btn-start.stop{background:linear-gradient(135deg,#f87171,#dc2626)}
+.btn-reset{flex:1;padding:14px;border:1px solid rgba(200,169,110,.2);border-radius:13px;background:#1e2736;color:#8a9bb5;font-family:'Tajawal',sans-serif;font-size:14px;cursor:pointer}
+.ctrls{display:flex;gap:9px;margin-top:10px}
+
+/* counter */
+.ctr-box{background:#161c27;border:1px solid rgba(200,169,110,.18);border-radius:20px;padding:22px 14px;text-align:center;margin-bottom:12px}
+.ctr-lbl{font-size:11px;color:#8a9bb5;margin-bottom:4px}
+.ctr-num{font-family:'Amiri',serif;font-size:82px;color:#c8a96e;font-weight:700;line-height:1;transition:transform .15s}
+.ctr-num.bump{transform:scale(1.18)}
+.ctr-phrase{font-family:'Amiri',serif;font-size:19px;margin:10px 0 8px;line-height:1.6}
+.parts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.chip{padding:4px 10px;border-radius:20px;font-family:'Amiri',serif;font-size:13px;background:#1e2736;color:#8a9bb5;border:1px solid transparent;transition:all .3s}
+.chip.matched{background:rgba(74,222,128,.12);color:#4ade80;border-color:rgba(74,222,128,.3)}
+.chip.current{background:rgba(200,169,110,.14);color:#c8a96e;border-color:rgba(200,169,110,.35)}
+
+/* status */
+.sb{display:flex;align-items:center;gap:9px;background:#1e2736;border-radius:10px;padding:10px 13px;font-size:13px;color:#8a9bb5;margin-bottom:10px}
+.dot{width:9px;height:9px;border-radius:50%;background:#8a9bb5;flex-shrink:0;transition:background .3s}
+.dot.listening{background:#4ade80;animation:blink 1s ease-in-out infinite}
+.dot.error{background:#f87171}
+.dot.ok{background:#4ade80}
+
+/* select */
+.sel{width:100%;background:#1e2736;border:1px solid rgba(200,169,110,.2);border-radius:10px;padding:11px 13px;color:#f0e8d5;font-family:'Amiri',serif;font-size:15px;outline:none;margin-bottom:12px;cursor:pointer}
+
+/* formula cards */
+.fcard{background:#161c27;border:1px solid rgba(200,169,110,.1);border-radius:13px;padding:13px 15px;margin-bottom:9px}
+.fcard-name{font-size:13px;color:#c8a96e;font-weight:700;margin-bottom:4px}
+.fcard-text{font-family:'Amiri',serif;font-size:16px;line-height:1.6;margin-bottom:8px}
+.fcard-foot{display:flex;align-items:center;gap:8px}
+.badge{font-size:11px;color:#8a9bb5;background:#1e2736;padding:2px 8px;border-radius:6px}
+.btn-del{margin-right:auto;background:none;border:none;color:#8a9bb5;cursor:pointer;font-size:17px}
+.btn-del:hover{color:#f87171}
+
+/* error msg */
+.emsg{font-size:13px;color:#f87171;margin-bottom:10px;text-align:center;padding:8px;background:rgba(248,113,113,.08);border-radius:8px}
+
+/* toast */
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#252f42;border:1px solid rgba(200,169,110,.4);border-radius:14px;padding:12px 22px;font-weight:700;font-size:14px;color:#f0e8d5;z-index:999;display:none;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast.show{display:block;animation:fadein .3s ease}
+
+/* ad */
+.ad{background:#1e2736;border:1px dashed rgba(200,169,110,.2);border-radius:10px;padding:10px;text-align:center;font-size:12px;color:#8a9bb5;margin-bottom:12px}
+.ad span{font-size:10px;opacity:.5;display:block;margin-bottom:2px}
+
+/* stats */
+.stats-row{display:flex;gap:10px;margin-bottom:14px}
+.stat{flex:1;background:#161c27;border:1px solid rgba(200,169,110,.1);border-radius:14px;padding:14px 10px;text-align:center}
+.stat-n{font-family:'Amiri',serif;font-size:30px;color:#c8a96e;font-weight:700}
+.stat-l{font-size:11px;color:#8a9bb5;margin-top:2px}
+.ayah{background:#161c27;border:1px solid rgba(200,169,110,.1);border-radius:14px;padding:18px;text-align:center;margin-bottom:12px}
+.milestones{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.ms{padding:5px 12px;border-radius:20px;font-size:13px;background:#1e2736;color:#8a9bb5;border:1px solid transparent}
+.ms.done{background:rgba(74,222,128,.1);color:#4ade80;border-color:rgba(74,222,128,.3)}
+
+/* empty */
+.empty{text-align:center;padding:30px 16px;color:#8a9bb5;font-size:14px;line-height:1.9}
+.empty-icon{font-size:36px;margin-bottom:10px}
+
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes fadein{from{opacity:0;transform:translateX(-50%) translateY(-8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="app">
+
+  <!-- Header -->
+  <div class="hdr">
+    <span class="hdr-icon">📿</span>
+    <h1>مسبّـحي</h1>
+    <p>التسبيح الذكي بالصوت</p>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab on" onclick="showTab('dhikr',this)">🎙️ الذكر</button>
+    <button class="tab" onclick="showTab('record',this)">➕ صيغة</button>
+    <button class="tab" onclick="showTab('stats',this)">📊 إحصاء</button>
+  </div>
+
+  <!-- ══ DHIKR ══ -->
+  <div class="sec on" id="sec-dhikr">
+
+    <div id="dhikr-empty" class="empty" style="display:none">
+      <div class="empty-icon">📿</div>
+      لا توجد صيغ بعد<br>
+      اذهب إلى <strong style="color:#c8a96e">➕ صيغة</strong><br>
+      وأضف صيغتك الأولى
+    </div>
+
+    <div id="dhikr-main">
+      <label class="lbl">الصيغة المختارة:</label>
+      <select class="sel" id="formula-select" onchange="onSelectFormula()"></select>
+
+      <div class="ad"><span>إعلان</span>🌟 مسبّحي — التسبيح الذكي بصوتك 🌟</div>
+
+      <div class="ctr-box">
+        <div class="ctr-lbl">عدد التكرارات</div>
+        <div class="ctr-num" id="ctr-num">0</div>
+        <div class="ctr-phrase" id="ctr-phrase">—</div>
+        <div class="parts" id="parts-row"></div>
+      </div>
+
+      <div class="sb">
+        <div class="dot" id="status-dot"></div>
+        <span id="status-txt">اضغط ابدأ للبدء</span>
+      </div>
+
+      <div class="ctrls">
+        <button class="btn-start" id="btn-start" onclick="toggleDhikr()">🎙️ ابدأ الذكر</button>
+        <button class="btn-reset" onclick="resetCounter()">↺ إعادة</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ RECORD ══ -->
+  <div class="sec" id="sec-record">
+    <div class="card">
+      <div style="font-family:'Amiri',serif;font-size:20px;color:#c8a96e;margin-bottom:4px">📝 أضف صيغة جديدة</div>
+      <div style="font-size:12px;color:#8a9bb5;margin-bottom:16px;line-height:1.6">اكتب اسم الصيغة ثم نصّها واضغط حفظ</div>
+
+      <div class="emsg" id="rec-err" style="display:none"></div>
+
+      <label class="lbl">اسم الصيغة</label>
+      <input class="inp" id="rec-name" placeholder="مثال: تسبيح الصباح" />
+
+      <label class="lbl">نص الصيغة</label>
+      <input class="inp" id="rec-text" placeholder="سبحان الله والحمد لله لا إله إلا الله الله أكبر" style="font-size:17px" />
+
+      <button class="btn-gold" onclick="saveFormula()">💾 حفظ الصيغة</button>
+    </div>
+
+    <div style="font-size:13px;color:#8a9bb5;margin-bottom:10px;padding-right:4px" id="saved-lbl">الصيغ المحفوظة (0)</div>
+    <div id="formulas-list">
+      <div class="empty"><div class="empty-icon">🗂️</div>لا توجد صيغ بعد</div>
+    </div>
+  </div>
+
+  <!-- ══ STATS ══ -->
+  <div class="sec" id="sec-stats">
+    <div class="stats-row">
+      <div class="stat"><div class="stat-n" id="stat-total">0</div><div class="stat-l">إجمالي التسبيحات</div></div>
+      <div class="stat"><div class="stat-n" id="stat-fcount">0</div><div class="stat-l">الصيغ المحفوظة</div></div>
+    </div>
+    <div class="ayah">
+      <div style="font-family:'Amiri',serif;font-size:18px;color:#c8a96e;margin-bottom:6px">﴿ وَالذَّاكِرِينَ اللَّهَ كَثِيرًا وَالذَّاكِرَاتِ ﴾</div>
+      <div style="font-size:12px;color:#8a9bb5">الأحزاب: 35</div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;color:#8a9bb5;margin-bottom:10px">المعالم 🎯</div>
+      <div class="milestones" id="milestones-row"></div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<script>
+// ═══════════════════════════════
+//  STATE
+// ═══════════════════════════════
+var formulas = [];
+var totalCount = 0;
+var counter = 0;
+var isActive = false;
+var recognition = null;
+var buffer = '';
+var currentFormula = null;
+var MILESTONES = [33,55,99,100,200,500,1000];
+
+// ═══════════════════════════════
+//  INIT
+// ═══════════════════════════════
+(function init(){
+  try{ formulas = JSON.parse(localStorage.getItem('msb_f')||'[]'); }catch(e){ formulas=[]; }
+  try{ totalCount = parseInt(localStorage.getItem('msb_t')||'0'); }catch(e){ totalCount=0; }
+  renderAll();
+})();
+
+function renderAll(){
+  renderFormulaSelect();
+  renderFormulasList();
+  renderStats();
+  updateDhikrUI();
+}
+
+// ═══════════════════════════════
+//  TABS
+// ═══════════════════════════════
+function showTab(id, btn){
+  document.querySelectorAll('.sec').forEach(function(s){ s.classList.remove('on'); });
+  document.querySelectorAll('.tab').forEach(function(b){ b.classList.remove('on'); });
+  document.getElementById('sec-'+id).classList.add('on');
+  btn.classList.add('on');
+  if(id==='stats') renderStats();
+}
+
+// ═══════════════════════════════
+//  FORMULA - SAVE / DELETE
+// ═══════════════════════════════
+function saveFormula(){
+  var name = document.getElementById('rec-name').value.trim();
+  var text = document.getElementById('rec-text').value.trim();
+  var errEl = document.getElementById('rec-err');
+
+  if(!name){ showErr('⚠️ أدخل اسم الصيغة'); return; }
+  if(!text){ showErr('⚠️ أدخل نص الصيغة'); return; }
+
+  errEl.style.display='none';
+  var parts = parseParts(text);
+  var f = { id: Date.now(), name:name, text:text, parts:parts };
+  formulas.push(f);
+  localStorage.setItem('msb_f', JSON.stringify(formulas));
+
+  document.getElementById('rec-name').value='';
+  document.getElementById('rec-text').value='';
+
+  renderAll();
+  showToast('✅ تم حفظ "'+name+'"');
+
+  // switch to dhikr tab
+  var tabs = document.querySelectorAll('.tab');
+  showTab('dhikr', tabs[0]);
+  // select new formula
+  var sel = document.getElementById('formula-select');
+  sel.value = f.id;
+  onSelectFormula();
+}
+
+function showErr(msg){
+  var el = document.getElementById('rec-err');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+function deleteFormula(id){
+  formulas = formulas.filter(function(f){ return f.id !== id; });
+  localStorage.setItem('msb_f', JSON.stringify(formulas));
+  renderAll();
+  showToast('🗑️ تم الحذف');
+}
+
+function parseParts(text){
+  var known = ['سبحان الله','الحمد لله','لا إله إلا الله','الله أكبر',
+               'ولا حول ولا قوة إلا بالله','لا حول ولا قوة إلا بالله','استغفر الله'];
+  var parts = text.split(/،|,/).map(function(p){ return p.trim(); }).filter(Boolean);
+  if(parts.length > 1) return parts;
+  parts = text.split(/\s+و\s+/).map(function(p){ return p.trim(); }).filter(Boolean);
+  if(parts.length > 1) return parts;
+  var found=[]; var rem=text;
+  for(var i=0;i<known.length;i++){
+    if(rem.indexOf(known[i])>=0){ found.push(known[i]); rem=rem.replace(known[i],'').replace(/^[،,\s]+/,''); }
+  }
+  return found.length>0 ? found : [text];
+}
+
+// ═══════════════════════════════
+//  RENDER
+// ═══════════════════════════════
+function renderFormulaSelect(){
+  var sel = document.getElementById('formula-select');
+  var prev = sel.value;
+  sel.innerHTML = '';
+  formulas.forEach(function(f){
+    var opt = document.createElement('option');
+    opt.value = f.id;
+    opt.textContent = f.name;
+    sel.appendChild(opt);
+  });
+  if(prev) sel.value = prev;
+  onSelectFormula();
+}
+
+function onSelectFormula(){
+  var sel = document.getElementById('formula-select');
+  var id = parseInt(sel.value);
+  currentFormula = formulas.find(function(f){ return f.id===id; }) || formulas[0] || null;
+  resetCounter();
+  if(currentFormula){
+    document.getElementById('ctr-phrase').textContent = currentFormula.text;
+    renderParts([]);
+  }
+  updateDhikrUI();
+}
+
+function updateDhikrUI(){
+  var empty = document.getElementById('dhikr-empty');
+  var main  = document.getElementById('dhikr-main');
+  if(formulas.length===0){
+    empty.style.display='block';
+    main.style.display='none';
+  } else {
+    empty.style.display='none';
+    main.style.display='block';
+  }
+}
+
+function renderParts(matched){
+  if(!currentFormula) return;
+  var row = document.getElementById('parts-row');
+  row.innerHTML = '';
+  currentFormula.parts.forEach(function(p,i){
+    var chip = document.createElement('span');
+    chip.className = 'chip' + (matched.indexOf(i)>=0 ? ' matched' : i===matched.length ? ' current' : '');
+    chip.textContent = p;
+    row.appendChild(chip);
+  });
+}
+
+function renderFormulasList(){
+  var list = document.getElementById('formulas-list');
+  var lbl  = document.getElementById('saved-lbl');
+  lbl.textContent = 'الصيغ المحفوظة ('+formulas.length+')';
+  if(formulas.length===0){
+    list.innerHTML='<div class="empty"><div class="empty-icon">🗂️</div>لا توجد صيغ بعد</div>';
+    return;
+  }
+  list.innerHTML = formulas.map(function(f){
+    return '<div class="fcard">'
+      +'<div class="fcard-name">'+f.name+'</div>'
+      +'<div class="fcard-text">'+f.text+'</div>'
+      +'<div class="fcard-foot">'
+        +'<span class="badge">'+f.parts.length+' أجزاء</span>'
+        +'<button class="btn-del" onclick="deleteFormula('+f.id+')">🗑️</button>'
+      +'</div>'
+    +'</div>';
+  }).join('');
+}
+
+function renderStats(){
+  document.getElementById('stat-total').textContent = totalCount;
+  document.getElementById('stat-fcount').textContent = formulas.length;
+  var row = document.getElementById('milestones-row');
+  row.innerHTML = MILESTONES.map(function(m){
+    var done = totalCount >= m;
+    return '<span class="ms'+(done?' done':'')+'">'+( done?'✅':'🎯')+' '+m+'</span>';
+  }).join('');
+}
+
+// ═══════════════════════════════
+//  DHIKR / SPEECH
+// ═══════════════════════════════
+function toggleDhikr(){
+  if(isActive) stopDhikr();
+  else startDhikr();
+}
+
+function startDhikr(){
+  if(!currentFormula){ showToast('⚠️ اختر صيغة أولاً'); return; }
+
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ showToast('⚠️ استخدم Chrome للتعرف على الصوت'); return; }
+
+  recognition = new SR();
+  recognition.lang = 'ar-SA';
+  recognition.continuous = true;
+  recognition.interimResults = false;
+
+  recognition.onresult = function(e){
+    var t = e.results[e.results.length-1][0].transcript.trim();
+    buffer += ' ' + t;
+    processText(buffer);
+  };
+
+  recognition.onerror = function(e){
+    if(e.error !== 'no-speech'){
+      setStatus('error','خطأ في الميكروفون: '+e.error);
+    }
+  };
+
+  recognition.onend = function(){
+    if(isActive) recognition.start();
+  };
+
+  recognition.start();
+  isActive = true;
+  setStatus('listening','أنا أستمع... تكلّم بصوت واضح');
+  var btn = document.getElementById('btn-start');
+  btn.textContent = '⏹️ إيقاف';
+  btn.classList.add('stop');
+}
+
+function stopDhikr(){
+  if(recognition){ try{ recognition.stop(); }catch(e){} }
+  isActive = false;
+  recognition = null;
+  setStatus('','اضغط ابدأ للبدء');
+  var btn = document.getElementById('btn-start');
+  btn.textContent = '🎙️ ابدأ الذكر';
+  btn.classList.remove('stop');
+}
+
+function resetCounter(){
+  stopDhikr();
+  counter = 0;
+  document.getElementById('ctr-num').textContent = '0';
+  buffer = '';
+  renderParts([]);
+  setStatus('','اضغط ابدأ للبدء');
+}
+
+function processText(text){
+  if(!currentFormula) return;
+  var parts = currentFormula.parts;
+  var matched = [];
+  var rem = normAr(text);
+
+  for(var i=0;i<parts.length;i++){
+    var n = normAr(parts[i]);
+    if(rem.indexOf(n)>=0){ matched.push(i); rem=rem.replace(n,''); }
+  }
+
+  renderParts(matched);
+
+  if(matched.length === parts.length){
+    // ✅ full match!
+    counter++;
+    totalCount++;
+    localStorage.setItem('msb_t', String(totalCount));
+
+    var el = document.getElementById('ctr-num');
+    el.textContent = counter;
+    el.classList.add('bump');
+    setTimeout(function(){ el.classList.remove('bump'); }, 300);
+
+    buffer = '';
+    setStatus('ok','✨ أحسنت! '+counter+' مرة');
+    renderParts([]);
+
+    if(MILESTONES.indexOf(counter)>=0){
+      showToast('🌟 ما شاء الله! بلغت '+counter+' تسبيحة');
+    }
+
+    setTimeout(function(){
+      setStatus('listening','أنا أستمع... تكلّم بصوت واضح');
+    }, 900);
+
+  } else if(matched.length > 0){
+    var missing = parts.filter(function(_,i){ return matched.indexOf(i)<0; });
+    setStatus('','تذكّر: '+missing.join(' ، '));
+  } else if(text.trim().length > 20){
+    setStatus('error','لم أتعرف على الصيغة، كررها');
+  }
+}
+
+function normAr(t){
+  return t.replace(/[أإآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
+}
+
+function setStatus(type, txt){
+  var dot = document.getElementById('status-dot');
+  dot.className = 'dot' + (type ? ' '+type : '');
+  document.getElementById('status-txt').textContent = txt;
+}
+
+// ═══════════════════════════════
+//  TOAST
+// ═══════════════════════════════
+var toastTimer = null;
+function showToast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 3000);
+}
+</script>
+</body>
+</html>
